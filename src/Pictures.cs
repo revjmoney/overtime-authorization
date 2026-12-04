@@ -13,24 +13,9 @@ public static class Pictures {
     static readonly Color Paper = Color.FromArgb(246, 240, 222), Rule = Color.FromArgb(190, 205, 228), Ink = Color.FromArgb(38, 38, 52), Red = Color.FromArgb(196, 36, 36);
 
     // A punch clock. Off duty: gray. On overtime: amber with OT.
+    // Off duty: the icon in gray. On overtime: full color with a red light.
     public static Icon Clock(bool onDuty) {
-        using (Bitmap b = new Bitmap(32, 32)) {
-            using (Graphics g = Graphics.FromImage(b)) {
-                g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-                Color face = onDuty ? Color.FromArgb(255, 186, 40) : Color.FromArgb(200, 200, 204), rim = onDuty ? Color.FromArgb(150, 80, 0) : Color.FromArgb(90, 90, 98);
-                using (SolidBrush f = new SolidBrush(face)) g.FillEllipse(f, 1, 1, 30, 30);
-                using (Pen p = new Pen(rim, 2.5f)) g.DrawEllipse(p, 2, 2, 28, 28);
-                using (Pen h = new Pen(Ink, 2.6f)) { h.StartCap = h.EndCap = LineCap.Round; g.DrawLine(h, 16, 16, 16, 7); g.DrawLine(h, 16, 16, 23, 19); }
-                if (onDuty) {
-                    using (Font ft = new Font("Arial", 9f, FontStyle.Bold, GraphicsUnit.Pixel)) using (SolidBrush r = new SolidBrush(Red)) {
-                        g.FillRectangle(Brushes.White, 13, 19, 18, 12); g.DrawRectangle(Pens.Black, 13, 19, 18, 12);
-                        g.DrawString("OT", ft, r, 14, 20);
-                    }
-                }
-            }
-            IntPtr h2 = b.GetHicon();
-            try { using (Icon tmp = Icon.FromHandle(h2)) return (Icon)tmp.Clone(); } finally { DestroyIcon(h2); }
-        }
+        return OfficeIcon.Tray(!onDuty, onDuty ? (Action<Graphics, int>)delegate(Graphics g, int n) { OfficeIcon.Dot(g, n, Red, false, false); } : null);
     }
 
     // Form 8-OT: header, typed lines, and optionally a rubber stamp at an angle.

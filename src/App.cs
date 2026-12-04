@@ -330,7 +330,7 @@ static class Program {
     [STAThread]
     static void Main(string[] args) {
         try { if (!SetProcessDpiAwarenessContext((IntPtr)(-4))) SetProcessDPIAware(); } catch (Exception) { try { SetProcessDPIAware(); } catch (Exception) { } }
-        Application.EnableVisualStyles();
+        Application.EnableVisualStyles(); OfficeIcon.UseForWindows();
         // Installed before any window exists: any fault anywhere releases the power request and removes every window.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += delegate { Crash(); };
